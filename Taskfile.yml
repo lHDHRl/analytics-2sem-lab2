@@ -1,0 +1,32 @@
+version: "3"
+
+tasks:
+  go:
+    desc: Execute go command in container
+    cmds:
+      - |
+        docker run --rm \
+          -v $(pwd):/app \
+          -w /app \
+          golang:1.26-alpine \
+          go {{.CLI_ARGS}}
+
+  deploy:
+    desc: Deploy application locally with hot reload
+    cmds:
+      - docker compose -f docker-compose.local.yml up -d --build --force-recreate
+
+  stop:
+    desc: Stop and remove containers with volumes
+    cmds:
+      - docker compose -f docker-compose.local.yml down -v
+
+  logs:
+    desc: Follow application logs
+    cmds:
+      - docker compose -f docker-compose.local.yml logs -f
+
+  build-prod:
+    desc: Build production image
+    cmds:
+      - docker build -f build/cicd/Dockerfile -t mr-review:latest .

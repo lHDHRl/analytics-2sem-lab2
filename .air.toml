@@ -1,0 +1,15 @@
+root = "."
+tmp_dir = "/tmp/air"
+
+[build]
+  cmd = "go build -o /tmp/air/server ./cmd/server"
+  bin = "/tmp/air/server"
+  include_ext = ["go"]
+  exclude_dir = ["build", "reviews"]
+  delay = 500
+
+[log]
+  time = true
+
+[misc]
+  clean_on_exit = true
